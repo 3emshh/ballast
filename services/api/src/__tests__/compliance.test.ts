@@ -328,7 +328,8 @@ describe("SanctionsList parsing variants", () => {
     ]);
   });
 
-  it("adds no alias for an ALT.CSV row whose alias is -0-", () => {
+  it("matches nothing for an ALT.CSV row whose alias is -0-", () => {
+    // clean() turns -0- into "", and addName drops keys under 5 characters, so this cannot fail on its own.
     expect(list.screen({ legalName: "-0-" })).toEqual([]);
     expect(list.screen({ legalName: "0" })).toEqual([]);
     expect(list.screen({ legalName: "Orange River Holdings" }).map((m) => m.entNum)).toEqual(["900001"]);
